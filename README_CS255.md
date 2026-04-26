@@ -1,0 +1,24 @@
+# CS 255 – DriverPass System Analysis and Design
+**Portfolio Project | System Analysis & Design | Business Requirements | UML**
+
+---
+
+**Briefly summarize the DriverPass project. Who was the client? What type of system did they want you to design?**
+
+DriverPass was a driver education company whose client, Liam, identified a real problem: more than 65% of DMV driving test applicants fail, largely because they study alone without access to structured, professional training. DriverPass wanted to fix that by offering a combination of online practice tests and in-person driving lessons with certified instructors. The system I was asked to design was a cloud-hosted, web-based platform that would allow customers to register for training packages, schedule and manage driving lesson appointments, track their test progress, and access online course materials. The system also needed to support multiple user roles — customers, secretaries, IT administrators, and the owner — each with their own appropriate level of access and functionality.
+
+**What did you do particularly well?**
+
+I think I did particularly well on the nonfunctional requirements section of the business requirements document. It was easy to focus only on what the system should do, but I put real effort into defining how well it should do it — specifying measurable targets like 99.9% uptime, sub-3-second page load times, support for 500 concurrent users, and a 24-hour window for applying DMV content updates. I also made sure security requirements were concrete rather than vague, specifying HTTPS/TLS encryption in transit, AES-256 encryption at rest for payment data, PCI-DSS compliance, and automatic account lockout after five failed login attempts. These details make the document actually usable by a development team rather than just a list of general intentions.
+
+**If you could choose one part of your work on these documents to revise, what would you pick? How would you improve it?**
+
+I would revisit the assumptions section of the business requirements document. While I did include several reasonable assumptions — reliable internet access for users, accurate customer data entry, a functioning DMV data feed — the section is fairly surface-level. In a real project, assumptions carry risk: if an assumption turns out to be wrong, requirements may need to change significantly. I would improve it by linking each assumption to the requirement it supports and identifying what would need to change if that assumption failed. For example, if the DMV does not provide a reliable data feed, the system's automatic update feature would require a manual fallback, which would affect the DMV compliance requirements entirely.
+
+**How did you interpret the user's needs and implement them into your system design? Why is it so important to consider the user's needs when designing?**
+
+I grounded the requirements directly in what each user type needed to accomplish. A customer needs to register, choose a training package, schedule lessons, and track their progress — so the functional requirements and interface specifications map directly to those tasks. A secretary needs to manage appointments on behalf of customers who call in — so the system includes a dedicated secretary interface with full reservation management access. The IT administrator needs to manage accounts quickly, so the requirements specify that password resets and account changes must be possible within 15 minutes. Considering user needs isn't just good practice — it's what determines whether a system actually solves the problem it was built for. A technically impressive system that doesn't match how real users work will fail, while a simpler system designed around actual workflows will succeed.
+
+**How do you approach designing software? What techniques or strategies would you use in the future to analyze and design a system?**
+
+My approach starts with understanding the problem before touching any design artifacts. In this project that meant closely analyzing the client interview to pull out explicit requirements — things Liam directly stated — as well as implicit ones, like the need for mobile responsiveness that was never said outright but clearly required given the audience. From there I find it useful to organize requirements by user role and then by functional area, which makes gaps easier to spot. For future projects I would put more emphasis on creating UML diagrams early in the process, because they force precision in a way that written requirements don't — a class diagram or sequence diagram quickly exposes ambiguity that prose can hide. I would also involve stakeholders in reviewing the requirements document before moving into design, since catching a misunderstood requirement at that stage costs far less than catching it after the system is built.
